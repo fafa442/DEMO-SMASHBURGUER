@@ -268,7 +268,8 @@ function openProductModal(prod){
     }
   } 
   // Renderizar adicionais simples se não houver tamanhos
-  else if(prod.adicionais && prod.adicionais.length > 0){
+    // Sempre calcular adicionais se existirem
+  if(currentProduct.adicionais){
     modalAdicionaisEl.classList.remove('hidden');
     adicionaisListEl.innerHTML = '';
     prod.adicionais.forEach((ad, idx) => {
